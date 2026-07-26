@@ -2,7 +2,7 @@
   "name": "sftp-sync-fork",
   "displayName": "SFTP/FTP Sync (maintained fork)",
   "description": "SFTP/FTP sync",
-  "version": "1.16.5",
+  "version": "1.16.6",
   "publisher": "oleg-the-developer",
   "author": "Oleg (https://github.com/oleg-the-developer)",
   "engines": {
@@ -246,6 +246,11 @@
         "category": "SFTP"
       },
       {
+        "command": "sftp.delete.both",
+        "title": "Delete (Local & Remote)",
+        "category": "SFTP"
+      },
+      {
         "command": "sftp.create.folder",
         "title": "Create Folder",
         "category": "SFTP"
@@ -420,6 +425,10 @@
           "when": "false"
         },
         {
+          "command": "sftp.delete.both",
+          "when": "false"
+        },
+        {
           "command": "sftp.create.folder",
           "when": "false"
         },
@@ -506,6 +515,11 @@
           "group": "sftp.trans@2",
           "alt": "sftp.forceDownload",
           "when": "sftp.enabled && explorerResourceIsFolder"
+        },
+        {
+          "command": "sftp.delete.both",
+          "group": "sftp.modification@1",
+          "when": "sftp.enabled && !explorerResourceIsRoot"
         }
       ],
       "editor/context": [

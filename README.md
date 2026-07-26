@@ -27,6 +27,8 @@ VSCode-SFTP enables you to add, edit or delete files within a local directory an
   - Multiple configurations
   - Switchable profiles
   - Temp File support
+  - **Delete on both local and remote** — right‑click a file/folder → *SFTP: Delete (Local & Remote)* _(added in this fork)_
+  - **Sensible default `ignore`** — new configs are scaffolded ignoring `.vscode`, `.git`, `.DS_Store`, `node_modules` _(added in this fork)_
 - [Commands](https://github.com/Natizyskunk/vscode-sftp/wiki/Commands)
 - [Debug](#debug)
 - [FAQ](#FAQ)
@@ -35,8 +37,8 @@ VSCode-SFTP enables you to add, edit or delete files within a local directory an
 
 ### Method 1 (Recommended : Auto update)
 1. Select Extensions (Ctrl + Shift + X).
-2. Uninstall current sftp extension from @liximomo.
-3. Install new extension directly from VS Code Marketplace : https://marketplace.visualstudio.com/items?itemName=Natizyskunk.sftp.
+2. Uninstall any other sftp extension to avoid conflicts.
+3. Install this fork from the VS Code Marketplace : https://marketplace.visualstudio.com/items?itemName=oleg-the-developer.sftp-sync-fork (or run `ext install oleg-the-developer.sftp-sync-fork`).
 4. Voilà!
 
 ### Method 2 (Manual update)
