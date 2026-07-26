@@ -1,23 +1,17 @@
 # sftp sync extension for VS Code
 
-New maintained and updated version by [@Natizyskunk](https://github.com/Natizyskunk/) 😀 <!-- and [@satiromarra](https://github.com/satiromarra) --> <br>
-(Forked from the no longer maintained [liximomo's SFTP plugin](https://github.com/liximomo/vscode-sftp.git))
+A **maintained fork of a fork** of the SFTP/FTP sync extension for VS Code, kept working on current versions of VS Code and Node.js.
 
-- VS Code marketplace : https://marketplace.visualstudio.com/items?itemName=Natizyskunk.sftp <br>
-- VSIX release : https://github.com/Natizyskunk/vscode-sftp/releases/
+Its lineage:
 
-✳ I would be more than happy to have you participate in one way or another to this project. You can do so by simply following the [templates](https://github.com/Natizyskunk/vscode-sftp/issues/new/choose) when you open a new issue or a new pull request.
+- The original [SFTP plugin by @liximomo](https://github.com/liximomo/vscode-sftp.git) — no longer maintained.
+- The long-running fork by [@Natizyskunk](https://github.com/Natizyskunk/vscode-sftp), which added many features and fixes over several years but whose development has since stalled (its last official stable release is [v1.16.3](https://github.com/Natizyskunk/vscode-sftp/releases/tag/v1.16.3)).
 
-## ℹ INFOS - 2025/03/13
-I've tried to keep this extension up-to-date as much as I can and added a lot of new relevant features. Saddly, for the last year and a half I wasn't really able to work on the project because of personal reasons and I'm really not sure if and when I'll be able to get more time to work on it again. So for now consider the [v1.16.3](https://github.com/Natizyskunk/vscode-sftp/releases/tag/v1.16.3) as the latest official stable release available.
+This repository — maintained by [@oleg-the-developer](https://github.com/oleg-the-developer/vscode-sftp) — continues from that fork with ongoing fixes and compatibility updates.
 
-## ℹ INFOS - 2023/06/23
-This is the main repository for the SFTP extension since [@liximomo](https://github.com/liximomo) has set his own to deprecated in favor of this one in the VSCode marketplace.
-There are also other forks that are available. Feel free to try them.
+Contributions are welcome — feel free to open an [issue](https://github.com/oleg-the-developer/vscode-sftp/issues) or a pull request.
 
-A lot of work as been brought to fix bugs, add new features and more than 50 updates have been released with a lot of improvements and stability fixes for almost two years now. 😎
-
-I've been working hard to fix a lot of things and I've updated more than 50 new releases with a lot of improvements and stability fixes and I've brought new features for almost three years now. 
+> **Upstream references** (Natizyskunk's build): [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=Natizyskunk.sftp) · [VSIX releases](https://github.com/Natizyskunk/vscode-sftp/releases/)
 
 ---
 
@@ -119,9 +113,6 @@ You can see the full list of configuration options [here](https://github.com/Nat
     - [Order](#order)
   - [Debug](#debug)
   - [FAQ](#faq)
-  - [Donation](#donation)
-    - [Buy Me a Coffee](#buy-me-a-coffee)
-    - [PayPal](#paypal)
 
 ### Simple
 ```json
@@ -311,14 +302,3 @@ In sftp.json:
 
 ## FAQ
 You can see all the Frequently Asked Questions [here](./FAQ.md).
-
-## Donation
-If this project helped you reduce development time and you wish to contribute financially
-
-### Buy Me a Coffee
-[![Buy Me A Coffee](https://bmc-cdn.nyc3.digitaloceanspaces.com/BMC-button-images/custom_images/orange_img.png)](https://www.buymeacoffee.com/Natizyskunk)
-
-### PayPal
-<!-- [![PayPal](https://www.paypalobjects.com/en_US/i/btn/btn_donate_SM.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=BY89QD47D7MPS&source=url) -->
-[![PayPal](https://www.paypalobjects.com/en_US/i/btn/btn_donate_SM.gif)](https://www.paypal.com/donate?business=DELD7APHHM3BC&no_recurring=0&currency_code=EUR)
-[![PayPal Me](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://paypal.me/natanfourie)
