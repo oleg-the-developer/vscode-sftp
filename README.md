@@ -29,6 +29,7 @@ VSCode-SFTP enables you to add, edit or delete files within a local directory an
   - Temp File support
   - **Delete on both local and remote** — right‑click a file/folder → *SFTP: Delete (Local & Remote)* _(added in this fork)_
   - **Sensible default `ignore`** — new configs are scaffolded ignoring `.vscode`, `.git`, `.DS_Store`, `node_modules`, `wp-content/uploads/` _(added in this fork)_
+  - **Credentials never auto-uploaded** — `.vscode/sftp.json` is always excluded from folder/project uploads, sync and upload-on-save, no matter your `ignore` setting; it can still be sent by explicitly right-clicking the file → *Upload* _(added in this fork)_
 - [Commands](https://github.com/Natizyskunk/vscode-sftp/wiki/Commands)
 - [Debug](#debug)
 - [FAQ](#FAQ)

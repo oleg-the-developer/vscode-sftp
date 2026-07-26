@@ -6,7 +6,7 @@ import app from '../app';
 import logger from '../logger';
 import { getUserSetting } from '../host';
 import { replaceHomePath, resolvePath } from '../helper';
-import { SETTING_KEY_REMOTE } from '../constants';
+import { SETTING_KEY_REMOTE, CONFIG_PATH } from '../constants';
 import upath from './upath';
 import Ignore from './ignore';
 import { FileSystem } from './fs';
@@ -122,7 +122,13 @@ const DEFAULT_SSHCONFIG_FILE = '~/.ssh/config';
 function filesIgnoredFromConfig(config: FileServiceConfig): string[] {
   const cache = app.fsCache;
   const ignore: string[] =
-    config.ignore && config.ignore.length ? config.ignore : [];
+    config.ignore && config.ignore.length ? config.ignore.slice() : [];
+
+  // Hard rule: always ignore the sftp config file so credentials stored in it are
+  // never pushed by folder/project uploads, sync, or uploadOnSave — regardless of
+  // the user's `ignore` setting. Explicit single-file uploads pass `ignore: null`
+  // and bypass this, so it can still be uploaded manually on purpose.
+  ignore.push(CONFIG_PATH.split(path.sep).join('/'));
 
   const ignoreFile = config.ignoreFile;
   if (!ignoreFile) {
