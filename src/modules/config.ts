@@ -190,6 +190,7 @@ export function newConfig(basePath) {
             uploadOnSave: false,
             useTempFile: false,
             openSsh: false,
+            ignore: ['.vscode', '.git', '.DS_Store', 'node_modules'],
           },
           { spaces: 4 }
         )
