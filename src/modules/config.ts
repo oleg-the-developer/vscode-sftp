@@ -190,7 +190,13 @@ export function newConfig(basePath) {
             uploadOnSave: false,
             useTempFile: false,
             openSsh: false,
-            ignore: ['.vscode', '.git', '.DS_Store', 'node_modules'],
+            ignore: [
+              '.vscode',
+              '.git',
+              '.DS_Store',
+              'node_modules',
+              'wp-content/uploads/',
+            ],
           },
           { spaces: 4 }
         )
