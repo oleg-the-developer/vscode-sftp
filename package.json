@@ -1,21 +1,20 @@
 {
   "name": "sftp",
-  "displayName": "SFTP",
+  "displayName": "SFTP/FTP Sync (maintained fork)",
   "description": "SFTP/FTP sync",
-  "version": "1.16.3",
-  "publisher": "Natizyskunk",
-  "author": "Natizyskunk <natan.fourie@hotmail.fr> (https://github.com/Natizyskunk)",
+  "version": "1.16.4",
+  "publisher": "oleg-the-developer",
+  "author": "Oleg (https://github.com/oleg-the-developer)",
   "engines": {
     "vscode": "^1.64.2"
   },
   "bugs": {
-    "url": "https://github.com/Natizyskunk/vscode-sftp/issues",
-    "email": "natan.fourie@hotmail.fr"
+    "url": "https://github.com/oleg-the-developer/vscode-sftp/issues"
   },
-  "homepage": "https://github.com/Natizyskunk/vscode-sftp/blob/master/README.md",
+  "homepage": "https://github.com/oleg-the-developer/vscode-sftp#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Natizyskunk/vscode-sftp.git"
+    "url": "https://github.com/oleg-the-developer/vscode-sftp.git"
   },
   "license": "MIT",
   "categories": [
