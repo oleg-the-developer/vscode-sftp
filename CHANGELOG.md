@@ -1,3 +1,27 @@
+## 1.16.10 - 2026-07-26
+* Docs : Backfill this CHANGELOG for the maintained-fork releases (1.16.4–1.16.9).
+
+## 1.16.9 - 2026-07-26
+* Security : `.vscode/sftp.json` is now always excluded from folder/project uploads, sync and upload-on-save regardless of your `ignore` setting, so credentials are never pushed automatically. It can still be uploaded by explicitly right-clicking the file → `Upload`.
+
+## 1.16.8 - 2026-07-26
+* Add `wp-content/uploads/` to the default `ignore` for new configs and list the default ignores one per line.
+
+## 1.16.7 - 2026-07-26
+* Docs : Update README — new Marketplace listing (`oleg-the-developer.sftp-sync-fork`), fork lineage and feature list.
+
+## 1.16.6 - 2026-07-26
+* New Feature : `Delete (Local & Remote)` — right-click a file/folder in the Explorer to delete it on both local and remote at once (supports multi-select).
+
+## 1.16.5 - 2026-07-26
+* New configs are now scaffolded with a sensible default `ignore` (`.vscode`, `.git`, `.DS_Store`, `node_modules`).
+
+## 1.16.4 - 2026-07-26
+* First release of the maintained fork, published as `oleg-the-developer.sftp-sync-fork`.
+* Fix : `TypeError: isDate is not a function` crash on recent Node/VS Code by upgrading `ssh2` to v1.17.0 (which uses `util.types.isDate`).
+* Fix : `TypeError: The "listener" argument must be of type function` on connect — the `close`/`end` handlers were being invoked instead of passed as callbacks.
+* Fix : Broken build — missing constants import in `createCommand.ts` and an undeclared `vscode-uri` dependency in `paths.ts`.
+
 ## 1.16.3 - 2023-06-16
 * [#356] New Feature : Upload to all profiles (Pull request [#313](https://github.com/Natizyskunk/vscode-sftp/pull/313) from @wewawa vscode-sftp:create_multi_command).
 * [#357] Fix : Correcting Typo 'avaliable' => 'available' (Pull request [#343](https://github.com/Natizyskunk/vscode-sftp/pull/343) from @kjo-sdds vscode-sftp:develop).
