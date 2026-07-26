@@ -1,5 +1,5 @@
 {
-  "name": "sftp",
+  "name": "sftp-sync-fork",
   "displayName": "SFTP/FTP Sync (maintained fork)",
   "description": "SFTP/FTP sync",
   "version": "1.16.4",
