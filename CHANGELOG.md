@@ -1,3 +1,8 @@
+## 1.16.11 - 2026-07-27
+* Fix : Unreadable `Error: Failure` in the output panel. SFTP errors from the server were reported with no operation, no path and an ssh2-only stack trace. They now read like `mkdir '/var/www/html/assets': Failure (SFTP status 4 FAILURE)`.
+* Fix : A failing `dirPerm` chmod is no longer an unhandled rejection — many servers reject `chmod`, which produced a bare `Failure` popup unrelated to the file being transferred. It's now a warning in the output panel and the transfer continues.
+* Fix : When a temp-file upload failed, the error from closing the file could hide the real reason the transfer failed.
+
 ## 1.16.10 - 2026-07-26
 * Docs : Backfill this CHANGELOG for the maintained-fork releases (1.16.4–1.16.9).
 

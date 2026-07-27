@@ -130,6 +130,7 @@ export default class TransferTask implements Task {
     let mode = filePerm ? parseInt(String(filePerm), 8) : this._TransferOption.mode;
     let targetFd; // Destination file
     let uploadFd; // Temp file or destination file when no temp file is used
+    let transferError;
     const uploadTarget = target + (useTempFile ? ".new" : "");
 
     // Use mode first.
@@ -155,7 +156,10 @@ export default class TransferTask implements Task {
         ]);
 
         if (useTempFile) {
-          targetFs.close(targetFd);
+          // the target handle was only opened to sample its mode
+          await targetFs.close(targetFd).catch(error => {
+            logger.warn(`Can't close the target file because ${error.message}`);
+          });
         }
 
       } else {
@@ -210,8 +214,23 @@ export default class TransferTask implements Task {
         }
       }
 
+    } catch (error) {
+      transferError = error;
     } finally {
-      await targetFs.close(uploadFd);
+      try {
+        await targetFs.close(uploadFd);
+      } catch (error) {
+        // never let a close failure hide why the transfer itself failed
+        if (transferError) {
+          logger.warn(`Can't close the uploaded file because ${error.message}`);
+        } else {
+          transferError = error;
+        }
+      }
+    }
+
+    if (transferError) {
+      throw transferError;
     }
   }
 }

@@ -57,6 +57,18 @@ function getAltDirection(direction: TransferDirection) {
     : TransferDirection.LOCAL_TO_REMOTE;
 }
 
+// Applying dirPerm is a best-effort tweak: plenty of servers refuse chmod
+// outright (SFTP FAILURE/OP_UNSUPPORTED), and that must not fail the transfer
+// nor escape as an unhandled rejection.
+async function applyDirPerm(fs: FileSystem, dir: string, dirPerm: number) {
+  logger.info(`chmod remote directory ${dir} as configured by dirPerm: ${dirPerm}`);
+  try {
+    await fs.chmod(dir, parseInt(String(dirPerm), 8));
+  } catch (error) {
+    logger.warn(`Can't set the permission of the directory because ${error.message}`);
+  }
+}
+
 function isFileModified(a: FileEntry, b: FileEntry): boolean {
   // compare time at seconds
   return Math.floor(a.mtime / 1000) !== Math.floor(b.mtime / 1000) || a.size !== b.size;
@@ -84,9 +96,8 @@ async function transferFolder(
   await targetFs.ensureDir(targetFsPath);
 
   // If dirPerm is configured, we chmod the remote directory after creation.
-  if(config.transferOption.dirPerm) {
-    logger.info("chmod remote directory as configured by dirPerm, dirPerm is: ", config.transferOption.dirPerm)
-    targetFs.chmod(targetFsPath, parseInt(String(config.transferOption.dirPerm), 8))
+  if (config.transferOption.dirPerm) {
+    await applyDirPerm(targetFs, targetFsPath, config.transferOption.dirPerm);
   }
 
   const fileEntries = await srcFs.list(srcFsPath);
@@ -158,9 +169,12 @@ async function transferWithType(
         const { targetFs, targetFsPath } = config;
         await targetFs.ensureDir(targetFs.pathResolver.dirname(targetFsPath));
         // If dirPerm is configured, we chmod the remote directory after creation.
-        if(config.transferOption.dirPerm) {
-          logger.info("Running chmod on remote directory with perm: ", config.transferOption.dirPerm)
-          targetFs.chmod(targetFs.pathResolver.dirname(targetFsPath), parseInt(String(config.transferOption.dirPerm), 8));
+        if (config.transferOption.dirPerm) {
+          await applyDirPerm(
+            targetFs,
+            targetFs.pathResolver.dirname(targetFsPath),
+            config.transferOption.dirPerm
+          );
         }
       }
       // <<< save before upload: start

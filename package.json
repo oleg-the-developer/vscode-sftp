@@ -2,7 +2,7 @@
   "name": "sftp-sync-fork",
   "displayName": "SFTP/FTP Sync (maintained fork)",
   "description": "SFTP/FTP sync",
-  "version": "1.16.10",
+  "version": "1.16.11",
   "publisher": "oleg-the-developer",
   "author": "Oleg (https://github.com/oleg-the-developer)",
   "engines": {

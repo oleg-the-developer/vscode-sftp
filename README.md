@@ -30,6 +30,7 @@ VSCode-SFTP enables you to add, edit or delete files within a local directory an
   - **Delete on both local and remote** — right‑click a file/folder → *SFTP: Delete (Local & Remote)* _(added in this fork)_
   - **Sensible default `ignore`** — new configs are scaffolded ignoring `.vscode`, `.git`, `.DS_Store`, `node_modules`, `wp-content/uploads/` _(added in this fork)_
   - **Credentials never auto-uploaded** — `.vscode/sftp.json` is always excluded from folder/project uploads, sync and upload-on-save, no matter your `ignore` setting; it can still be sent by explicitly right-clicking the file → *Upload* _(added in this fork)_
+  - **Readable SFTP errors** — server errors name the operation and the path that failed instead of a bare `Error: Failure` _(added in this fork)_
 - [Commands](https://github.com/Natizyskunk/vscode-sftp/wiki/Commands)
 - [Debug](#debug)
 - [FAQ](#FAQ)
@@ -302,6 +303,12 @@ In sftp.json:
   - On macOS - `Code > Preferences > Settings`
 2. Set `sftp.debug` to `true` and reload vscode.
 3. View the logs in `View > Output > sftp`.
+
+Errors coming from the remote server are reported as `<operation> '<path>': <reason>`, e.g.
+`mkdir '/var/www/html/assets': Failure (SFTP status 4 FAILURE)`. `FAILURE` is the SFTP
+protocol's catch-all status — the server refused the operation without saying why, which
+usually means permissions, a full disk/quota, a read-only mount, or an operation the server
+doesn't implement (`chmod` and setting modified times are the common ones).
 
 ## FAQ
 You can see all the Frequently Asked Questions [here](./FAQ.md).
